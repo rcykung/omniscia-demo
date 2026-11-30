@@ -1,0 +1,15 @@
+{
+  "note": "Media is optional atmosphere. The simulator is fully functional with every slot empty. Media never changes evidence, model parameters or finances.",
+  "scene_camera_version": "map-2d-1.0.0 (procedural SVG, fixed top-down view)",
+  "assets": [
+    { "id": "healthcare-scene", "world": "healthcare", "file": null, "origin": "procedural", "role": "interactive map (SVG, drawn in code)", "permission": "n/a" },
+    { "id": "defense-scene", "world": "defense", "file": null, "origin": "procedural", "role": "interactive map (SVG, drawn in code)", "permission": "n/a" },
+    { "id": "warehouse-scene", "world": "warehouse", "file": null, "origin": "procedural", "role": "interactive map + schematic aisle strip", "permission": "n/a" },
+    { "id": "industrial-scene", "world": "industrial", "file": null, "origin": "procedural", "role": "interactive map + downtime bar", "permission": "n/a" },
+    { "id": "healthcare-establish", "world": "healthcare", "file": null, "origin": "missing", "role": "optional 3-5 s establishing clip", "permission": "not generated" },
+    { "id": "depot-establish", "world": "defense", "file": null, "origin": "missing", "role": "optional 3-5 s establishing clip", "permission": "not generated" },
+    { "id": "warehouse-establish", "world": "warehouse", "file": null, "origin": "missing", "role": "optional 3-5 s establishing clip", "permission": "not generated" },
+    { "id": "industrial-establish", "world": "industrial", "file": null, "origin": "missing", "role": "optional 3-5 s establishing clip", "permission": "not generated" },
+    { "id": "concept-device", "world": "connect", "file": "assets/concept-device.png", "origin": "supplied (SolidWorks render by the team)", "dimensions": "800x580", "role": "assembled device still on the How it connects tab", "permission": "team-owned", "label": "CAD concept, not a tested sensing device" }
+  ]
+}

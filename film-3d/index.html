@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omniscia hardware film</title>
+<meta name="description" content="The Omniscia handheld CAD assembly in 3D: taken apart, rebuilt in the order it was made. CAD concept, not a tested sensing device.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a hardware keynote, quiet and exact, honest about what is only CAD.
+   IDEA: the team's own SolidWorks assembly on a turntable, taken apart and rebuilt by scrolling.
+   PICTURE: the real STEP geometry in WebGL, studio lit on brand ink, amber only where something is live.
+   COLOUR and TYPE: ink #07080b, bone #f4f4f6, amber #ffb547 (the logo dot); Inter, one Instrument Serif italic word, JetBrains Mono for build log lines.
+   LAYOUT: one pinned 100svh stage; captions left, model right; on phones the model sits above a bottom caption. */
+:root{color-scheme:dark;--bg:#07080b;--panel:#111217;--ink:#f4f4f6;--body:rgb(244 244 246 / .72);--faint:rgb(244 244 246 / .46);--line:rgb(255 255 255 / .1);--amber:#ffb547;--ease:cubic-bezier(.16,1,.3,1)}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+html{overflow-x:clip}
+html.lenis,html.lenis body{height:auto}
+*{box-sizing:border-box;min-width:0}
+body{font:17px/1.55 Inter,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;color:var(--amber)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:8px}
+.nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;padding:16px max(4vw,16px);pointer-events:none}
+.nav a{pointer-events:auto;text-decoration:none}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600}.brand svg{width:26px;height:26px}
+.sp{flex:1}
+.lnk{font-size:14px;color:var(--body);padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:rgb(7 8 11 / .6);backdrop-filter:blur(8px)}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 16px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s var(--ease)}
+.pill:hover{background:rgb(255 255 255 / .06)}
+.pill.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+
+.stage{position:relative;height:1500svh}
+.pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.copy{position:absolute;left:max(5vw,18px);top:0;bottom:0;width:min(440px,38vw);pointer-events:none}
+.cap{position:absolute;left:0;right:0;top:50%;transform:translateY(-44%);opacity:0;transition:opacity .5s var(--ease),transform .6s var(--ease);pointer-events:none}
+.cap.on{opacity:1;transform:translateY(-50%);pointer-events:auto}
+.eyebrow,.k{color:var(--amber);font-size:14px;font-weight:600;margin:0 0 14px}
+h1{font-size:clamp(38px,4.6vw,72px);line-height:1;letter-spacing:-.04em;font-weight:650;margin:0 0 18px;text-wrap:balance}
+h2{font-size:clamp(30px,3.4vw,52px);line-height:1.04;letter-spacing:-.035em;font-weight:650;margin:0 0 14px;text-wrap:balance}
+h3{font-size:clamp(24px,2.4vw,34px);line-height:1.1;letter-spacing:-.025em;font-weight:600;margin:0 0 12px}
+.cap p{color:var(--body);margin:0 0 10px}
+.sub{font-size:clamp(17px,1.4vw,19px);margin-bottom:24px!important}
+.st{color:var(--ink)!important;font-size:15px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:rgb(17 18 23 / .7);display:inline-block}
+.log{font-size:12.5px!important;color:var(--faint)!important;background:rgb(17 18 23 / .8);border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow-wrap:anywhere}
+.chip{position:absolute;left:max(5vw,18px);bottom:84px;margin:0;font-size:13px;color:var(--faint);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:rgb(7 8 11 / .6)}
+.dims{position:absolute;right:max(4vw,16px);bottom:84px;font-size:12px;color:var(--faint)}
+.labels{position:absolute;inset:0;pointer-events:none}
+.tag{position:absolute;left:0;top:0;display:flex;align-items:center;gap:8px;font:500 12px "JetBrains Mono",monospace;color:var(--body);opacity:0;white-space:nowrap;margin:-9px 0 0 0}
+.tag i{display:block;width:22px;height:1px;background:rgb(255 255 255 / .4)}
+.tag.hot{color:var(--amber)}.tag.hot i{background:var(--amber)}
+
+.after{padding:clamp(80px,12vh,140px) max(6vw,18px) 120px;max-width:1200px;margin:0 auto}
+.after h2{margin-bottom:28px}
+.url{color:var(--faint);font-size:13px;margin:16px 0 48px}
+.spec{width:100%;border-collapse:collapse;font-size:15px}
+.spec th,.spec td{text-align:left;padding:14px 16px 14px 0;border-top:1px solid var(--line);vertical-align:top}
+.spec th{color:var(--faint);font-weight:600;font-size:13px}
+.spec td:first-child{white-space:nowrap;font-weight:600}
+.spec td{color:var(--body)}
+.fine{font-size:13px;color:var(--faint);margin-top:28px;max-width:70ch}
+
+.player{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:14px;background:rgb(17 18 23 / .88);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;padding:6px 18px 6px 6px}
+.pp{min-width:84px;min-height:40px;border-radius:999px;border:0;background:var(--amber);color:#2b1c00;font:700 15px Inter,system-ui,sans-serif;cursor:pointer}
+.now{font-size:14px;white-space:nowrap;min-width:140px}
+.pbar{width:120px;height:3px;background:var(--line);border-radius:2px;overflow:hidden}
+.pbar b{display:block;height:100%;background:var(--amber);transform-origin:left;transform:scaleX(0)}
+
+@media (max-width:760px){
+  .copy{left:16px;right:16px;width:auto;top:auto;bottom:130px;height:44svh}
+  .cap{top:auto;bottom:0;transform:translateY(12px)}
+  .cap.on{transform:none}
+  .cap{background:linear-gradient(transparent,rgb(7 8 11 / .92) 18%);padding-top:22px}
+  h1{font-size:34px}
+  .sub{font-size:16px}
+  .chip{display:none}.dims{bottom:96px;right:16px}
+  .tag{display:none}
+  .spec thead{display:none}.spec tr{display:grid;padding:10px 0;border-top:1px solid var(--line)}.spec td{border:0;padding:3px 0}.spec td:first-child{white-space:normal}
+  .now{min-width:0;max-width:38vw;overflow:hidden;text-overflow:ellipsis}.pbar{width:60px}
+}
+/* capture mode hides interactive chrome */
+.capture .player,.capture .lnk,.capture .cap .ctas{display:none!important}
+@media (prefers-reduced-motion:reduce){.cap,.pill{transition:none}}
+</style>
+</head>
+<body>
+<main id="app"><noscript><p style="padding:40px">This 3D film needs JavaScript and WebGL.</p></noscript></main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

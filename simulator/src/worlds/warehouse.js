@@ -1,0 +1,56 @@
+// World: Warehouse & mass inventory. One bounded pick exception inside a schematic larger site.
+export default {
+  id: 'warehouse',
+  version: 'warehouse-1.0.0',
+  tab: 'Warehouse & inventory',
+  facility: 'Fictional distribution centre: one pick exception area inside a larger schematic site',
+  opener: 'A picker hits an exception: 4 × SKU WH-5512 should be in Bin C-14. The bin looks wrong.',
+  buyer: 'Inventory control / warehouse operations',
+  user: 'Picker or inventory clerk',
+  workflow: 'Resolve a pick exception: find the stock, or record that it is not here.',
+  alternative: 'WMS records, barcode scans, cycle counts and process controls.',
+  boundary: 'SKU match is not unique-unit identity. A count is not a SKU. A mismatch never implies theft or blames a person. A record fix is not a physical recovery.',
+  query: { cat: 'spk', marking: 'WH-5512', text: 'Speaker carton', markingLabel: 'SKU', qty: 4 },
+  siteRacks: true,
+  catalog: {
+    spk: { label: 'Speaker carton', shape: 'carton-s', size: 'small', look: 'carton' },
+    mug: { label: 'Mug set carton', shape: 'carton-w', size: 'medium', look: 'wide' },
+    lamp: { label: 'Lamp box', shape: 'tall-box', size: 'medium', look: 'tall' },
+  },
+  zones: [
+    { id: 'C14', label: 'Bin C-14', x: 4, y: 8, w: 28, h: 20 },
+    { id: 'C15', label: 'Bin C-15', x: 36, y: 8, w: 28, h: 20 },
+    { id: 'C16', label: 'Bin C-16', x: 68, y: 8, w: 28, h: 20 },
+    { id: 'T7', label: 'Tote T-7', x: 4, y: 36, w: 28, h: 20, cover: { type: 'lid', barrier: 'permitted', openLabel: 'Open tote lid' }, clutter: [{ slot: 3, size: 'medium' }] },
+    { id: 'PICK', label: 'Pick station', x: 36, y: 36, w: 28, h: 20 },
+    { id: 'RET', label: 'Returns cart', x: 68, y: 36, w: 28, h: 20 },
+  ],
+  coverZone: 'T7',
+  record: { zone: 'C14', ageMin: 600, text: 'WMS: 4 × WH-5512 in Bin C-14' },
+  fixture: {
+    target: { tid: 'w-target', cat: 'spk', marking: 'WH-5512', count: 4, movedZone: 'T7', movedSlot: 0, recordSlot: 1 },
+    lookalikes: [
+      { tid: 'w-look-1', cat: 'spk', marking: 'WH-5521', count: 6, zone: 'C14', slot: 0 },
+      { tid: 'w-look-2', cat: 'spk', marking: 'WH-5152', count: 2, zone: 'RET', slot: 0 },
+    ],
+    others: [
+      { tid: 'w-o1', cat: 'mug', marking: 'WH-2201', count: 3, zone: 'C15', slot: 0 },
+      { tid: 'w-o2', cat: 'lamp', marking: 'WH-3307', count: 2, zone: 'C16', slot: 0 },
+      { tid: 'w-o3', cat: 'mug', marking: 'WH-2208', count: 1, zone: 'PICK', slot: 0 },
+    ],
+  },
+  flagLabel: 'Record short shipment / discrepancy',
+  allowsCorrection: true,
+  correctLabel: 'Adjust inventory record',
+  context: [
+    { source: 'W1', figure: 'US$112.1B (FY2022)', text: 'Historical US retail shrink estimate, mostly theft and process error. Optional context only; not used in the calculator.' },
+    { source: 'W1b', figure: '65% of ~370,000 records', text: 'Inaccurate inventory records at one retailer (2008). Shows records and shelves drift apart.' },
+  ],
+  finance: {
+    model: 'labor',
+    unitLabel: 'pick exceptions',
+    periodLabel: 'week',
+    illustrative: { events: 200, periodsPerYear: 48, alpha: 0.4, baselineMin: 6, assistedMin: 3, staff: 1, hourly: 35, currency: 'CAD' },
+    note: 'Exception search and recount labor. Found-on-site, record correction, short shipment and write-off are separate outcomes. Shrink and lost revenue are not monetized.',
+  },
+};

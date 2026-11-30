@@ -1,0 +1,56 @@
+// World: Defense logistics, asset accountability. Fictional support depot. Non-weapon items only.
+export default {
+  id: 'defense',
+  version: 'defense-1.0.0',
+  tab: 'Defense logistics',
+  facility: 'Fictional support-equipment depot (non-weapon support kits only)',
+  opener: 'An inventory operator needs power support kit SK-2093. The manifest says it is available on Shelf 1-A.',
+  buyer: 'Depot inventory / supply officer',
+  user: 'Authorized inventory operator',
+  workflow: 'Reconcile the record with the physical case, or locate the case if it was mis-shelved.',
+  alternative: 'Inventory system, barcode scans and physical inventory procedures.',
+  boundary: 'Accountability only. No weapons, targeting, covert scanning, route planning or readiness claims. A corrected record is not a recovered item.',
+  query: { cat: 'kit', marking: 'SK-2093', text: 'Power support kit', markingLabel: 'Case ID' },
+  catalog: {
+    kit: { label: 'Support kit case', shape: 'case-long', size: 'large', look: 'case' },
+    toolbox: { label: 'Tool case', shape: 'case-square', size: 'medium', look: 'box' },
+    drum: { label: 'Cable drum', shape: 'drum', size: 'large', look: 'drum' },
+  },
+  zones: [
+    { id: 'S1A', label: 'Shelf 1-A', x: 4, y: 8, w: 28, h: 20 },
+    { id: 'S1B', label: 'Shelf 1-B', x: 36, y: 8, w: 28, h: 20 },
+    { id: 'S2A', label: 'Shelf 2-A', x: 68, y: 8, w: 28, h: 20 },
+    { id: 'S2B', label: 'Shelf 2-B', x: 4, y: 36, w: 28, h: 20 },
+    { id: 'INB', label: 'Inbound pallet', x: 36, y: 36, w: 28, h: 20, cover: { type: 'wrap', barrier: 'permitted', openLabel: 'Cut pallet wrap' }, clutter: [{ slot: 2, size: 'medium' }] },
+    { id: 'ISS', label: 'Issue counter', x: 68, y: 36, w: 28, h: 20 },
+  ],
+  coverZone: 'INB',
+  record: { zone: 'S1A', ageMin: 2880, text: 'Manifest: SK-2093 available, Shelf 1-A' },
+  fixture: {
+    target: { tid: 'd-target', cat: 'kit', marking: 'SK-2093', movedZone: 'S2B', movedSlot: 1, recordSlot: 1 },
+    lookalikes: [
+      { tid: 'd-look-1', cat: 'kit', marking: 'SK-2039', zone: 'S1A', slot: 0 },
+      { tid: 'd-look-2', cat: 'kit', marking: 'SK-2309', zone: 'INB', slot: 0 },
+    ],
+    others: [
+      { tid: 'd-o1', cat: 'toolbox', marking: 'TC-118', zone: 'S1B', slot: 0 },
+      { tid: 'd-o2', cat: 'drum', marking: 'CD-04', zone: 'S2A', slot: 0 },
+      { tid: 'd-o3', cat: 'toolbox', marking: 'TC-121', zone: 'S2B', slot: 0 },
+      { tid: 'd-o4', cat: 'toolbox', marking: 'TC-130', zone: 'ISS', slot: 0 },
+    ],
+  },
+  flagLabel: 'Flag discrepancy',
+  allowsCorrection: true,
+  correctLabel: 'Correct the record (case not on site)',
+  context: [
+    { source: 'D1', figure: '~26M parts · ~US$31B', text: 'F-35 parts pool tracked across 700+ facilities with incomplete records. This is the value of the pool, NOT a loss.' },
+    { source: 'D1', figure: '>US$85M', text: 'Previously reported lost F-35 parts whose status was still unknown as of March 2026. Not an onsite search opportunity.' },
+  ],
+  finance: {
+    model: 'labor',
+    unitLabel: 'reconciliation / search events',
+    periodLabel: 'week',
+    illustrative: { events: 20, periodsPerYear: 48, alpha: 0.5, baselineMin: 30, assistedMin: 12, staff: 2, hourly: 50, currency: 'CAD' },
+    note: 'Reconciliation and search labor for non-weapon support assets. Do not attach the parts-pool value, earlier losses or mission readiness.',
+  },
+};

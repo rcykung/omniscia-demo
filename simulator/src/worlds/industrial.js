@@ -1,0 +1,56 @@
+// World: Industrial operations. Retrieval-related delay is one segment inside a larger downtime timeline.
+export default {
+  id: 'industrial',
+  version: 'industrial-1.0.0',
+  tab: 'Industrial operations',
+  facility: 'Fictional plant maintenance storeroom next to pump P-2',
+  opener: 'Pump P-2 is down. The fix needs spare coupling PN-7310. CMMS says one is in Bin B2.',
+  buyer: 'Maintenance / storeroom manager',
+  user: 'Maintenance technician',
+  workflow: 'Find and verify an available spare so the repair can continue.',
+  alternative: 'CMMS records, bin discipline and labels. Predictive maintenance addresses different delays.',
+  boundary: 'Only the search segment can change. Diagnosis, repair and procurement delays are untouched. Not a predictive-maintenance replacement.',
+  query: { cat: 'coupling', marking: 'PN-7310', text: 'Spare coupling', markingLabel: 'Part no.' },
+  catalog: {
+    coupling: { label: 'Coupling', shape: 'coupling', size: 'small', look: 'coupling' },
+    bearing: { label: 'Bearing', shape: 'ring', size: 'small', look: 'ring' },
+    motor: { label: 'Motor', shape: 'motor', size: 'large', look: 'motor' },
+  },
+  zones: [
+    { id: 'B2', label: 'Bin B2', x: 4, y: 8, w: 28, h: 20 },
+    { id: 'B3', label: 'Bin B3', x: 36, y: 8, w: 28, h: 20 },
+    { id: 'B4', label: 'Bin B4', x: 68, y: 8, w: 28, h: 20 },
+    { id: 'MC1', label: 'Metal cabinet MC-1', x: 4, y: 36, w: 28, h: 20, cover: { type: 'cabinet', barrier: 'metal', openLabel: 'Open cabinet (authorized)' } },
+    { id: 'WC', label: 'Work cart', x: 36, y: 36, w: 28, h: 20 },
+    { id: 'RET', label: 'Returns shelf', x: 68, y: 36, w: 28, h: 20 },
+  ],
+  coverZone: 'MC1',
+  record: { zone: 'B2', ageMin: 4320, text: 'CMMS: PN-7310 qty 1, Bin B2' },
+  fixture: {
+    target: { tid: 'i-target', cat: 'coupling', marking: 'PN-7310', movedZone: 'MC1', movedSlot: 0, recordSlot: 2 },
+    lookalikes: [
+      { tid: 'i-look-1', cat: 'coupling', marking: 'PN-7301', zone: 'B2', slot: 0 },
+      { tid: 'i-look-2', cat: 'coupling', marking: 'PN-7130', zone: 'WC', slot: 1 },
+    ],
+    others: [
+      { tid: 'i-o1', cat: 'bearing', marking: 'BR-622', zone: 'B2', slot: 1 },
+      { tid: 'i-o2', cat: 'bearing', marking: 'BR-640', zone: 'B3', slot: 0 },
+      { tid: 'i-o3', cat: 'motor', marking: 'MT-15', zone: 'B4', slot: 0 },
+      { tid: 'i-o4', cat: 'bearing', marking: 'BR-655', zone: 'MC1', slot: 2 },
+    ],
+  },
+  flagLabel: 'Flag: not found, escalate to procurement',
+  allowsCorrection: false,
+  downtime: { diagnosisMin: 40, repairMin: 90 },
+  context: [
+    { source: 'I1', figure: '~US$1.4T / yr (2024)', text: 'Unplanned downtime for the world’s 500 biggest companies, all causes, about 11% of revenue. Vendor estimate. Not misplacement-only and not our market size.' },
+    { source: 'I1b', figure: '201 leaders (2026)', text: 'Vendor survey on broad critical-parts activities. Does not isolate onsite misplacement.' },
+  ],
+  finance: {
+    model: 'downtime',
+    unitLabel: 'search-delayed incidents',
+    periodLabel: 'month',
+    illustrative: { incidents: 8, alpha: 0.5, baselineH: 1.0, assistedH: 0.5, lossPerHour: 1000, currency: 'CAD' },
+    note: 'Incremental downtime view using attributable contribution loss per hour, not gross sales. Labor is off by default because it is often already inside the hourly loss.',
+  },
+};

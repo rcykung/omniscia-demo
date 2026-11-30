@@ -1,0 +1,55 @@
+// World: Healthcare equipment retrieval. Fictional hospital storage corridor. No patients, no records.
+export default {
+  id: 'healthcare',
+  version: 'healthcare-1.0.0',
+  tab: 'Healthcare equipment',
+  facility: 'Fictional hospital, equipment storage corridor (no patients, no patient records)',
+  opener: 'A nurse needs infusion pump EQ-4471 for a scheduled transfer. The log says it was returned to Bay A1.',
+  buyer: 'Clinical engineering / hospital operations',
+  user: 'Authorized staff member',
+  workflow: 'Locate a mobile equipment unit and verify its asset tag.',
+  alternative: 'Tagged real-time location system (RTLS). In the NHS case it cut average search from about an hour to about ten minutes (source H1).',
+  boundary: 'Location only. Never implies the unit is ready, sterilized, the right clinical choice, or that patient outcomes improve.',
+  query: { cat: 'pump', marking: 'EQ-4471', text: 'Infusion pump', markingLabel: 'Asset tag' },
+  catalog: {
+    pump: { label: 'Infusion pump', shape: 'pump', size: 'medium', look: 'pump' },
+    ivpole: { label: 'IV pole', shape: 'pole', size: 'small', look: 'pole' },
+    scanner: { label: 'Scanner cart', shape: 'cart', size: 'medium', look: 'cart' },
+    chair: { label: 'Wheelchair', shape: 'chair', size: 'large', look: 'chair' },
+  },
+  zones: [
+    { id: 'A1', label: 'Bay A1', x: 4, y: 8, w: 28, h: 20 },
+    { id: 'A2', label: 'Bay A2', x: 36, y: 8, w: 28, h: 20 },
+    { id: 'A3', label: 'Bay A3', x: 68, y: 8, w: 28, h: 20 },
+    { id: 'B1', label: 'Bay B1', x: 4, y: 36, w: 28, h: 20 },
+    { id: 'CART', label: 'Draped cart', x: 36, y: 36, w: 28, h: 20, cover: { type: 'drape', barrier: 'permitted', openLabel: 'Lift drape' }, clutter: [{ slot: 3, size: 'small' }] },
+    { id: 'UTIL', label: 'Clean utility', x: 68, y: 36, w: 28, h: 20 },
+  ],
+  coverZone: 'CART',
+  record: { zone: 'A1', ageMin: 180, text: 'Equipment log: EQ-4471 returned to Bay A1' },
+  fixture: {
+    target: { tid: 'h-target', cat: 'pump', marking: 'EQ-4471', movedZone: 'CART', movedSlot: 0, recordSlot: 2 },
+    lookalikes: [
+      { tid: 'h-look-1', cat: 'pump', marking: 'EQ-4417', zone: 'A1', slot: 0 },
+      { tid: 'h-look-2', cat: 'pump', marking: 'EQ-4741', zone: 'UTIL', slot: 1 },
+    ],
+    others: [
+      { tid: 'h-o1', cat: 'ivpole', marking: 'IV-214', zone: 'A1', slot: 1 },
+      { tid: 'h-o2', cat: 'ivpole', marking: 'IV-210', zone: 'A2', slot: 0 },
+      { tid: 'h-o3', cat: 'scanner', marking: 'BS-08', zone: 'A3', slot: 0 },
+      { tid: 'h-o4', cat: 'chair', marking: 'WC-33', zone: 'B1', slot: 0 },
+    ],
+  },
+  flagLabel: 'Flag as unresolved',
+  allowsCorrection: false,
+  context: [
+    { source: 'H1', figure: '~60 → ~10 min', text: 'Average device search time after tagged RTLS at one NHS trust. This is the competing tagged approach.' },
+  ],
+  finance: {
+    model: 'labor',
+    unitLabel: 'equipment searches',
+    periodLabel: 'week',
+    illustrative: { events: 50, periodsPerYear: 52, alpha: 0.5, baselineMin: 20, assistedMin: 8, staff: 1, hourly: 45, currency: 'CAD' },
+    note: 'Gross labor capacity for search and verification. Inputs are illustrative, not the NHS benchmark. No clinical outcomes or lives saved are attached.',
+  },
+};

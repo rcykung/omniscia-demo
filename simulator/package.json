@@ -1,0 +1,7 @@
+{
+  "name": "omniscia-simulator",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs", "test": "node tests/run.mjs", "dev": "npx serve ." },
+  "devDependencies": { "esbuild": "0.24.2" }
+}

@@ -1,0 +1,139 @@
+{
+  "ranAt": "2026-11-30T22:05:04.343Z",
+  "pass": 33,
+  "fail": 0,
+  "results": [
+    {
+      "name": "Deterministic replay: same seed + actions give identical session and inference",
+      "result": "pass"
+    },
+    {
+      "name": "Different seed changes observation IDs but not the evidence state",
+      "result": "pass"
+    },
+    {
+      "name": "Inference input contains no truth fields",
+      "result": "pass"
+    },
+    {
+      "name": "Renaming hidden IDs while keeping observations does not change inference",
+      "result": "pass"
+    },
+    {
+      "name": "Healthcare happy path ends in \"Identity confirmed by inspection\" and evaluator agrees",
+      "result": "pass"
+    },
+    {
+      "name": "A lookalike without a read identifier stays a candidate that may be wrong",
+      "result": "pass"
+    },
+    {
+      "name": "Exact lookalikes with identical observations remain ambiguous (no tie-break)",
+      "result": "pass"
+    },
+    {
+      "name": "Last-seen record never updates after an unseen move",
+      "result": "pass"
+    },
+    {
+      "name": "Metal barrier scan is blocked and abstains",
+      "result": "pass"
+    },
+    {
+      "name": "Unknown barrier scan is unsupported and abstains",
+      "result": "pass"
+    },
+    {
+      "name": "Absent target never forces a match, even after inspecting everything twice",
+      "result": "pass"
+    },
+    {
+      "name": "Repeated scans return the same observation and do not inflate evidence",
+      "result": "pass"
+    },
+    {
+      "name": "Tracking loss suspends anchors; re-localize restores them",
+      "result": "pass"
+    },
+    {
+      "name": "Confirm is disabled unless a read identifier matches",
+      "result": "pass"
+    },
+    {
+      "name": "Each world has an unresolved branch (absent → flag)",
+      "result": "pass"
+    },
+    {
+      "name": "Defense record correction does not recover an item",
+      "result": "pass"
+    },
+    {
+      "name": "Industrial: scan through metal blocked, authorized opening then read finds the part",
+      "result": "pass"
+    },
+    {
+      "name": "Warehouse: SKU match carries quantity but no unit identity",
+      "result": "pass"
+    },
+    {
+      "name": "Observation budget disables sensing actions when used up",
+      "result": "pass"
+    },
+    {
+      "name": "Example: healthcare = CAD 11,700",
+      "result": "pass"
+    },
+    {
+      "name": "Example: defense = CAD 14,400",
+      "result": "pass"
+    },
+    {
+      "name": "Example: warehouse = CAD 6,720",
+      "result": "pass"
+    },
+    {
+      "name": "Example: industrial = CAD 24,000",
+      "result": "pass"
+    },
+    {
+      "name": "Missing inputs → unknown, not zero",
+      "result": "pass"
+    },
+    {
+      "name": "Invalid inputs rejected (α > 1, zero periods, negative events)",
+      "result": "pass"
+    },
+    {
+      "name": "Currency mismatch rejected",
+      "result": "pass"
+    },
+    {
+      "name": "Negative time benefit allowed and labelled",
+      "result": "pass"
+    },
+    {
+      "name": "Unknown price → net unavailable, not zero-cost",
+      "result": "pass"
+    },
+    {
+      "name": "Net and payback with full costs",
+      "result": "pass"
+    },
+    {
+      "name": "Payback unavailable when recurring cost exceeds opportunity",
+      "result": "pass"
+    },
+    {
+      "name": "Useful life must be positive",
+      "result": "pass"
+    },
+    {
+      "name": "Macro sources cannot flow into finance (finance.js imports nothing)",
+      "result": "pass"
+    },
+    {
+      "name": "No world calculator default is pre-filled (starts unknown)",
+      "result": "pass"
+    }
+  ]
+}
