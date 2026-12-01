@@ -1,0 +1,112 @@
+{
+  "ranAt": "2026-12-01T00:35:33.162Z",
+  "engine": "engine-1.0.0",
+  "pass": 26,
+  "fail": 0,
+  "results": [
+    {
+      "name": "Hospital floor has exactly the deck zones",
+      "result": "pass"
+    },
+    {
+      "name": "Hero query is EQ-4471, log says Bay A1, lookalikes EQ-4417 and EQ-4741 (same as simulator world)",
+      "result": "pass"
+    },
+    {
+      "name": "Shared simulator world is not modified by the 3D derivation",
+      "result": "pass"
+    },
+    {
+      "name": "Remember: record is history, A1 pump is ambiguous until read, then a mismatch (EQ-4417)",
+      "result": "pass"
+    },
+    {
+      "name": "Sense: the draped cart gives an anonymous pump-sized region, not an identity",
+      "result": "pass"
+    },
+    {
+      "name": "Verify: lift the drape, read EQ-4471, confirmed",
+      "result": "pass"
+    },
+    {
+      "name": "Story outcome is the same for every seed (state), only observation ids change",
+      "result": "pass"
+    },
+    {
+      "name": "Limits: closed metal cabinet blocks the scan and nothing is selected",
+      "result": "pass"
+    },
+    {
+      "name": "Limits: absent pump never forces a match and ends unresolved",
+      "result": "pass"
+    },
+    {
+      "name": "Limits: two identical pumps are ambiguous until the tag is read",
+      "result": "pass"
+    },
+    {
+      "name": "Drape is a permitted soft cover; metal barrier on the cart blocks",
+      "result": "pass"
+    },
+    {
+      "name": "Inference input holds no truth fields (hospital and variants)",
+      "result": "pass"
+    },
+    {
+      "name": "overlays() source never touches truth",
+      "result": "pass"
+    },
+    {
+      "name": "Renaming hidden ids leaves overlays unchanged",
+      "result": "pass"
+    },
+    {
+      "name": "Overlays contain no percentages or confidence numbers",
+      "result": "pass"
+    },
+    {
+      "name": "Sense overlay is an anonymous region at the cart, with no tag text",
+      "result": "pass"
+    },
+    {
+      "name": "Revealed covers come from the session (observable), not truth",
+      "result": "pass"
+    },
+    {
+      "name": "Every zone in every world has a box, a wall mount and in-bounds slots",
+      "result": "pass"
+    },
+    {
+      "name": "Sandbox placement: target can be put in any hospital zone and the run stays honest",
+      "result": "pass"
+    },
+    {
+      "name": "Other worlds keep their simulator semantics (defense correct ≠ recover, industrial metal blocks)",
+      "result": "pass"
+    },
+    {
+      "name": "Deck storeroom example = CAD 24,000 (8 × 12 × 0.5 × 0.5 h × CAD 1,000)",
+      "result": "pass"
+    },
+    {
+      "name": "Hospital labour example = CAD 11,700",
+      "result": "pass"
+    },
+    {
+      "name": "Unknown price → ROI unknown, not zero",
+      "result": "pass"
+    },
+    {
+      "name": "Copy rules: no em dashes, no banned words",
+      "result": "pass"
+    },
+    {
+      "name": "Every source says what it is NOT",
+      "result": "pass"
+    },
+    {
+      "name": "Guided story has 8 beats in deck order",
+      "result": "pass"
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "ranAt": "2026-12-01T00:08:18.941Z",
+  "engine": "linencheck-engine-1.0.0",
+  "pass": 33,
+  "fail": 0,
+  "results": [
+    {
+      "name": "Inference input holds only spec, tag, station, observations and decisions",
+      "result": "pass"
+    },
+    {
+      "name": "infer() source never touches CATALOG, BANDS loss tables or the bag",
+      "result": "pass"
+    },
+    {
+      "name": "Renaming hidden item ids leaves inference unchanged",
+      "result": "pass"
+    },
+    {
+      "name": "Changing truth that the scan cannot see (an item behind the pump shadow) changes only what the observation shows",
+      "result": "pass"
+    },
+    {
+      "name": "Deterministic: same seed and actions give identical session and inference",
+      "result": "pass"
+    },
+    {
+      "name": "Different seeds change observation ids and noise, but the dry story bag still reads 4 objects",
+      "result": "pass"
+    },
+    {
+      "name": "Repeating the same scan adds no evidence",
+      "result": "pass"
+    },
+    {
+      "name": "Story bag (dry): 4 objects, classes are small rigid ×2, elongated metal, large electronics",
+      "result": "pass"
+    },
+    {
+      "name": "No confidence percentages anywhere in inference output",
+      "result": "pass"
+    },
+    {
+      "name": "Sharp is flagged handle-with-care; weak and unclassified returns are too",
+      "result": "pass"
+    },
+    {
+      "name": "Confirm needs a hand inspection that found something; then it logs to the room tag",
+      "result": "pass"
+    },
+    {
+      "name": "Wet linen lowers detection: fewer clear returns and lower return strength",
+      "result": "pass"
+    },
+    {
+      "name": "Wet linen (mmWave only) ends in a low-confidence or blocked state, never a clean all-clear",
+      "result": "pass"
+    },
+    {
+      "name": "More wet layers lower detection monotonically on average",
+      "result": "pass"
+    },
+    {
+      "name": "Low-band re-scan in wet linen recovers returns, with larger uncertainty",
+      "result": "pass"
+    },
+    {
+      "name": "Empty bag never produces a clear detection (any seed, wetness or layer count)",
+      "result": "pass"
+    },
+    {
+      "name": "Empty dry bag says \"Nothing detected\" with no returns at all",
+      "result": "pass"
+    },
+    {
+      "name": "Ambiguity preserved: two similar small items get the same class and are never told apart",
+      "result": "pass"
+    },
+    {
+      "name": "Metal cart frame: uncalibrated shows edge returns and is not an all-clear; calibrated removes them",
+      "result": "pass"
+    },
+    {
+      "name": "Very wet, very full bag: reference reflector lost, so the bag cannot be cleared",
+      "result": "pass"
+    },
+    {
+      "name": "A large metal object shadows what is under it, and inference says so",
+      "result": "pass"
+    },
+    {
+      "name": "All four limit cases in the story run through the engine without error",
+      "result": "pass"
+    },
+    {
+      "name": "Base preset: unit-year figures match the written formula",
+      "result": "pass"
+    },
+    {
+      "name": "Low ≤ base ≤ high gross",
+      "result": "pass"
+    },
+    {
+      "name": "Empty inputs → unknown, not zero",
+      "result": "pass"
+    },
+    {
+      "name": "Invalid inputs rejected (capture > 1, shares not 100%, negative beds)",
+      "result": "pass"
+    },
+    {
+      "name": "Unknown price → ROI unknown, not zero-cost",
+      "result": "pass"
+    },
+    {
+      "name": "Hypothetical price → net and payback computed",
+      "result": "pass"
+    },
+    {
+      "name": "Period scaling: month = year ÷ 12",
+      "result": "pass"
+    },
+    {
+      "name": "finance.js imports nothing, so engine results and sources cannot flow in",
+      "result": "pass"
+    },
+    {
+      "name": "Copy rules: no em dashes and no banned words in content, engine or UI",
+      "result": "pass"
+    },
+    {
+      "name": "Every input and item value names a source or says \"Assumption\"",
+      "result": "pass"
+    },
+    {
+      "name": "Guided story has 8 beats",
+      "result": "pass"
+    }
+  ]
+}
