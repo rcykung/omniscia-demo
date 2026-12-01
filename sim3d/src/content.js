@@ -62,8 +62,8 @@ export const BEATS = [
   {
     id: 'limits', short: 'Limits', eyebrow: '7 · Where it says "I don\'t know"',
     title: ['Honest when it ', 'can\'t', ' see.'],
-    body: 'Radar passes soft covers like cloth and cardboard, not metal. A closed metal cabinet is blocked. An absent pump stays unresolved. Two identical pumps need the tag.',
-    say: 'And it\'s honest about limits. A closed metal cabinet blocks the radar, so it says blocked instead of guessing. If the pump isn\'t on the floor at all, it stays unresolved; it never forces a match. And two identical pumps stay ambiguous until a tag is read.',
+    body: 'Radar passes soft covers like cloth and cardboard. Closed metal blocks it today, so it says blocked, not empty. Metal is next on our roadmap. An absent pump stays unresolved. Two identical pumps need the tag.',
+    say: 'And it\'s honest about limits. Today a closed metal cabinet blocks the radar, so it says blocked instead of guessing. Metal is next on our roadmap. If the pump isn\'t on the floor at all, it stays unresolved; it never forces a match. And two identical pumps stay ambiguous until a tag is read.',
   },
   {
     id: 'expand', short: 'Expansion', eyebrow: '8 · Same units, other buildings',
